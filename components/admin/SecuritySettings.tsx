@@ -27,6 +27,8 @@ export function SecuritySettings({ twoFactorEnabled, email }: { twoFactorEnabled
     const { data, error } = await authClient.twoFactor.enable({ password });
     setPending(false);
     if (error || !data) return setMsg("كلمة المرور غير صحيحة.");
+    // The response is a union: only the "totp" variant carries the QR URI and backup codes
+    if (data.method !== "totp") return setMsg("طريقة التحقق غير مدعومة.");
     setTotpURI(data.totpURI);
     setBackupCodes(data.backupCodes);
     setStep("scan");

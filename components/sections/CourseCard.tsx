@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { useId } from "react";
 import { Calendar, Clock } from "lucide-react";
 import { Course } from "@/types";
 import { AppLink } from "@/components/ui/AppLink";
@@ -16,8 +15,10 @@ interface CourseCardProps {
  */
 export function CourseCard({ course }: CourseCardProps) {
   const isEnded = !course.isAvailable;
-  // Unique gradient id: several cards render on one page, duplicate SVG ids collide
-  const gradientId = useId();
+  // Unique gradient id: several cards render on one page, duplicate SVG ids collide.
+  // course.id is a UUID, so it is unique per card — and no React hook is needed,
+  // which keeps this a Server Component (hooks are not allowed there).
+  const gradientId = `course-grad-${course.id}`;
 
   // Parse description to highlight the telegram link line
   const descriptionLines = course.description.split("\n");

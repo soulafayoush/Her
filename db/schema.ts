@@ -84,6 +84,9 @@ export const twoFactor = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
     // Newer Better Auth versions track enrollment verification
     verified: boolean("verified").default(true),
+    // Brute-force protection on the 2FA code itself (Better Auth >= 1.7)
+    failedVerificationCount: integer("failed_verification_count").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
   },
   (t) => [index("two_factor_user_id_idx").on(t.userId)]
 );

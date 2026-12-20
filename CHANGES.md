@@ -1,5 +1,15 @@
 # تغييرات المراجعة (كانون الأول 2026)
 
+## تشغيل وتصحيح فعلي (كانون الأول 2026 — بيئة اختبار حية)
+رُكّب المشروع على Node 24 + PostgreSQL 19 وجرى التالي:
+1. `deps:pin` نُفِّذ فعلاً: كل `latest` أصبح `^الإصدار` (better-auth 1.7.31، drizzle-orm 0.45.4، sharp 0.35.6…) وأُلحق `package-lock.json` — `deps:check` يمر.
+2. `db/migrations` وُلِّد والتُزم (0000 + 0001) — خطوة CI الخاصة بها ستمر.
+3. **إصلاح خطأ كان يكسر صفحة `/courses`**: `CourseCard` كان يستدعي `useId()` دون `"use client"`. صار المعرّف `course-grad-${course.id}` (Server Component كما يجب).
+4. **إصلاح فحص `typecheck`**: `SecuritySettings` يضيّق الآن استجابة `twoFactor.enable` على `method === "totp"` قبل قراءة `totpURI/backupCodes`.
+5. **إصلاح مخطط `two_factor`**: Better Auth 1.7.31 يتطلب `failed_verification_count` و`locked_until` (أضافهما `0001`، وهو نفسه فحص `auth generate` في الخطوة 4 أدناه).
+6. نتائج التشغيل الحي: `tsc --noEmit` نظيف، 58/58 اختبار وحدة ناجح، `next build` نجح و`/courses` تُبنى ثابتة، كل الصفحات العامة 200، الدخول للوحة يعمل، إنشاء مقال من اللوحة ظهر فوراً على `/articles` وسجّل في `audit_log`، رسالة نموذج التواصل حُفظت في القاعدة، ترويسات الأمان كلها مطبقة، والزائر المجهول يُحوَّل من `/admin` إلى تسجيل الدخول.
+7. ملاحظة: `REQUIRE_2FA=false` استُخدم فقط لبيئة الاختبار المحلية — أعيديه إلى `true` في الإنتاج.
+
 ## الإعداد (مرة واحدة)
 1. أنشئي قاعدة PostgreSQL (Neon أو Supabase) وانسخي رابط الاتصال.
 2. `cp .env.example .env` ثم املئي: `DATABASE_URL`, `BETTER_AUTH_SECRET` (`openssl rand -base64 32`), `BETTER_AUTH_URL`, `ADMIN_EMAILS`، و`TRUSTED_IP_HEADER` حسب استضافتك.
