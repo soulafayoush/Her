@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Brand Fonts ===== */
+/* Font is loaded via next/font in app/layout.tsx (Tajawal).
+   The CSS variable --font-tajawal is exposed by next/font.
+   If you later obtain the actual Sukar font files, place them in /public/fonts/
+   and add @font-face rules here with the correct paths. */
+
+/* ===== Base Styles ===== */
+:root {
+  --brand-purple: #6527BE;
+  --brand-purple-light: #9681EB;
+  --brand-cyan: #45CFDD;
+  --brand-cyan-light: #A7EDE7;
+  --brand-dark: #0D0D0D;
+  --brand-white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  direction: rtl;
+  font-family: var(--font-tajawal), system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #0D0D0D;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ===== Custom Components ===== */
+@layer components {
+  .container-brand {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-purple text-white font-medium rounded-full transition-all duration-300 hover:bg-brand-purple/90 hover:shadow-lg hover:shadow-brand-purple/30 hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-brand-purple font-medium rounded-full border-2 border-brand-purple/20 transition-all duration-300 hover:border-brand-purple hover:bg-brand-purple/5;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-cyan text-white font-medium rounded-full transition-all duration-300 hover:bg-brand-cyan/90 hover:shadow-lg hover:shadow-brand-cyan/30;
+  }
+
+  .card-brand {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-l from-brand-purple via-brand-purple-light to-brand-cyan;
+  }
+
+  .input-brand {
+    @apply w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-brand-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-purple/30 focus:border-brand-purple transition-all;
+  }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9681EB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6527BE;
+}
+
+/* ===== Decorative Elements ===== */
+.blob-decoration {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wave-top {
+  position: relative;
+}
+
+.wave-top::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 60px;
+  background: white;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0,30 C300,60 900,0 1200,30 L1200,0 L0,0 Z' fill='white'/></svg>") no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0,30 C300,60 900,0 1200,30 L1200,0 L0,0 Z' fill='white'/></svg>") no-repeat;
+}

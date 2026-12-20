@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Production
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment
+.env
+.env*.local
+.env.production
+.env.development
+
+# Local database files only. NEVER ignore db/ itself: it holds schema.ts, index.ts and db/migrations (must be committed)
+*.db
+*.db-journal
+*.sqlite
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*cursor
+
+# Uploads (user-supplied content)
+upload/
+
+# Skills (internal tooling)
+skills/
+
+# Logs
+logs/
+*.log
+
+# Misc
+.cache/
+coverage/
+*.pid
+*.seed
+*.pid.lock

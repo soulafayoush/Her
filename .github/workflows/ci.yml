@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: laha
+          POSTGRES_PASSWORD: laha
+          POSTGRES_DB: laha_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U laha"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://laha:laha@localhost:5432/laha_ci
+      BETTER_AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      BETTER_AUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      ADMIN_EMAILS: ci-admin@example.org
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Lockfile present, no "latest" ranges, and in sync with package.json (explains the problem before npm ci fails)
+      - name: Dependency reproducibility check
+        run: npm run deps:check
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and security guard tests
+        run: npm test
+
+      # Fails when db/schema.ts changed but nobody committed the matching migration
+      - name: Migrations are committed and up to date
+        run: |
+          npm run db:generate
+          if [ -n "$(git status --porcelain db/migrations)" ]; then
+            echo "::error::db/migrations is out of date. Run npm run db:generate and commit the result."
+            git status --porcelain db/migrations
+            exit 1
+          fi
+
+      - name: Apply migrations
+        run: npm run db:migrate
+
+      - name: Seed sample content
+        run: npm run db:seed
+
+      - name: Build
+        run: npm run build
+
+      - name: Install browser for E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E smoke tests
+        run: npm run test:e2e
+        env:
+          CI: "true"

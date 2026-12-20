@@ -1,0 +1,21 @@
+name: Database cleanup
+
+on:
+  schedule:
+    - cron: "17 3 * * 0" # weekly, Sunday 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Add DATABASE_URL under Settings > Secrets and variables > Actions
+      - run: npm run db:cleanup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
