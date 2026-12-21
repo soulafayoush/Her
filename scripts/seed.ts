@@ -98,10 +98,13 @@ async function main() {
       email: c.email,
       address: c.address,
       facebook: clean(c.social.facebook),
+      facebookGroup: clean(c.social.facebookGroup),
       instagram: clean(c.social.instagram),
       twitter: clean(c.social.twitter),
       telegram: clean(c.social.telegram),
       whatsapp: clean(c.social.whatsapp),
+      linkedin: clean(c.social.linkedin),
+      youtube: clean(c.social.youtube),
     })
     .onConflictDoNothing({ target: settingsTable.id });
 

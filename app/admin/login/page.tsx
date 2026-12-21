@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { AuthShell } from "@/components/admin/AuthShell";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -34,13 +35,11 @@ export default function AdminLoginPage() {
   }
 
   const input =
-    "w-full px-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30 focus-visible:border-brand-purple";
+    "w-full px-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30 focus-visible:border-brand-purple transition-colors";
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-purple-light/10 via-white to-brand-cyan-light/10 p-4" dir="rtl">
-      <form onSubmit={onSubmit} className="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 space-y-5">
-        <h1 className="text-xl font-bold text-brand-purple text-center">تسجيل دخول الإدارة</h1>
-
+    <AuthShell title="تسجيل دخول الإدارة" subtitle="لوحة تحكم مبادرة لها">
+      <form onSubmit={onSubmit} className="space-y-5">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-brand-dark mb-2">الإيميل</label>
           <input id="email" name="email" type="email" required autoComplete="username" dir="ltr" className={input} />
@@ -50,16 +49,20 @@ export default function AdminLoginPage() {
           <input id="password" name="password" type="password" required autoComplete="current-password" dir="ltr" className={input} />
         </div>
 
-        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-4 py-3 text-center">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"
           disabled={pending}
-          className="w-full py-3 rounded-full bg-brand-purple text-white text-sm font-medium hover:bg-brand-purple/90 disabled:opacity-60"
+          className="w-full py-3 rounded-full bg-gradient-to-l from-brand-purple-light to-brand-purple text-white text-sm font-bold shadow-md shadow-brand-purple/25 hover:shadow-lg hover:-translate-y-px transition-all disabled:opacity-60 disabled:hover:translate-y-0"
         >
           {pending ? "جارٍ الدخول..." : "دخول"}
         </button>
       </form>
-    </main>
+    </AuthShell>
   );
 }

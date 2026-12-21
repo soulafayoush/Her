@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { AuthShell } from "@/components/admin/AuthShell";
 
 export default function TwoFactorPage() {
   const router = useRouter();
@@ -28,10 +29,9 @@ export default function TwoFactorPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-purple-light/10 via-white to-brand-cyan-light/10 p-4" dir="rtl">
-      <form onSubmit={onSubmit} className="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 space-y-5">
-        <h1 className="text-xl font-bold text-brand-purple text-center">التحقق بخطوتين</h1>
-        <p className="text-sm text-gray-600 text-center">
+    <AuthShell title="التحقق بخطوتين" subtitle="حماية إضافية لحساب الإدارة">
+      <form onSubmit={onSubmit} className="space-y-5">
+        <p className="text-sm text-gray-600 text-center bg-brand-purple/5 border border-brand-purple/10 rounded-xl px-4 py-3">
           {useBackup ? "أدخلي أحد رموز الطوارئ المحفوظة." : "أدخلي الرمز المكوّن من 6 أرقام من تطبيق المصادقة."}
         </p>
         <div>
@@ -43,17 +43,29 @@ export default function TwoFactorPage() {
             autoComplete="one-time-code"
             inputMode={useBackup ? "text" : "numeric"}
             dir="ltr"
-            className="w-full px-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30"
+            className="w-full px-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30 focus-visible:border-brand-purple transition-colors tracking-[0.4em] text-center font-bold"
           />
         </div>
-        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={pending} className="w-full py-3 rounded-full bg-brand-purple text-white text-sm font-medium hover:bg-brand-purple/90 disabled:opacity-60">
+        {error && (
+          <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-4 py-3 text-center">
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={pending}
+          className="w-full py-3 rounded-full bg-gradient-to-l from-brand-purple-light to-brand-purple text-white text-sm font-bold shadow-md shadow-brand-purple/25 hover:shadow-lg hover:-translate-y-px transition-all disabled:opacity-60 disabled:hover:translate-y-0"
+        >
           {pending ? "جارٍ التحقق..." : "تأكيد"}
         </button>
-        <button type="button" onClick={() => { setUseBackup(!useBackup); setError(""); }} className="w-full text-xs text-brand-purple hover:underline">
+        <button
+          type="button"
+          onClick={() => { setUseBackup(!useBackup); setError(""); }}
+          className="w-full text-xs text-brand-purple hover:underline"
+        >
           {useBackup ? "استخدام تطبيق المصادقة" : "استخدام رمز طوارئ"}
         </button>
       </form>
-    </main>
+    </AuthShell>
   );
 }
