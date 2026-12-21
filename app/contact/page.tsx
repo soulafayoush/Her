@@ -4,9 +4,10 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { AppLink } from "@/components/ui/AppLink";
 import { SocialLink } from "@/components/ui/SocialLink";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { HeroIllustration } from "@/components/ui/Illustrations";
 import { getSiteSettings } from "@/lib/queries/settings";
-import { Phone, Mail, MapPin, Facebook, Instagram, Send, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "تواصلي معنا",
@@ -105,20 +106,10 @@ export default async function ContactPage() {
                 </SocialLink>
               </div>
 
-              {/* Social Icons */}
+              {/* Social Icons — كل المنصات الرسمية */}
               <div className="mt-8">
-                <p className="text-sm font-medium text-brand-dark mb-3">تابعينا على</p>
-                <div className="flex items-center gap-3">
-                  <SocialLink ariaLabel="Facebook" href={contact.social.facebook} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                    <Facebook className="w-5 h-5 text-brand-purple" />
-                  </SocialLink>
-                  <SocialLink ariaLabel="Instagram" href={contact.social.instagram} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                    <Instagram className="w-5 h-5 text-brand-purple" />
-                  </SocialLink>
-                  <SocialLink ariaLabel="Telegram" href={contact.social.telegram} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                    <Send className="w-5 h-5 text-brand-purple" />
-                  </SocialLink>
-                </div>
+                <p className="text-sm font-medium text-brand-dark mb-3">تابعينا على منصاتنا</p>
+                <SocialLinks social={contact.social} />
               </div>
             </div>
 

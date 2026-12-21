@@ -7,9 +7,9 @@ import { HeroIllustration, FloralOrnament } from "@/components/ui/Illustrations"
 import { homeStats, aboutParagraphs } from "@/lib/data";
 import { getPublishedServices, getPublishedDepartments } from "@/lib/queries/catalog";
 import { getSiteSettings } from "@/lib/queries/settings";
-import { Phone, Facebook, Instagram, Send, ArrowLeft, Code, Languages, Film, MessageCircle } from "lucide-react";
+import { Phone, ArrowLeft, Code, Languages, Film, GraduationCap, Users, Newspaper, Sparkles } from "lucide-react";
 import { AppLink } from "@/components/ui/AppLink";
-import { SocialLink } from "@/components/ui/SocialLink";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export const metadata: Metadata = {
   title: "لها | مبادرة رقمية تطوعية لتمكين المرأة",
@@ -33,6 +33,9 @@ const departmentIcons: Record<string, React.ComponentType<{ className?: string }
   "languages": Languages,
   "film": Film,
 };
+
+/** Icons for the hero stats (order matches lib/data homeStats) */
+const statIcons = [GraduationCap, Users, Newspaper];
 
 // ISR: static HTML refreshed hourly and on demand when the admin saves
 export const revalidate = 3600;
@@ -58,19 +61,29 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             {/* Text Content */}
             <div className="text-center md:text-right">
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brand-purple/5 text-brand-purple text-xs font-bold mb-5 border border-brand-purple/15">
+                <Sparkles className="w-3.5 h-3.5" />
+                مبادرة رقمية تطوعية · مجانية بالكامل
+              </span>
+              <h1 className="text-4xl md:text-6xl font-bold mb-5 leading-tight">
                 <span className="text-brand-purple">مبادرة</span>{" "}
-                <span className="text-brand-cyan">لها</span>
+                <span className="text-gradient">لها</span>
               </h1>
-              <p className="text-base md:text-lg text-gray-600 mb-3 leading-relaxed max-w-md mx-auto md:mx-0">
+              <p className="text-lg md:text-xl text-gray-700 font-medium mb-3 leading-relaxed max-w-md mx-auto md:mx-0">
                 كل امرأة قادرة على إحداث تغيير حقيقي
               </p>
-              <p className="text-sm text-gray-500 mb-8 max-w-md mx-auto md:mx-0">
-                انضمي لعائلة لها واكتشفي مواهبك المخفية!
+              <p className="text-sm md:text-base text-gray-500 mb-8 max-w-md mx-auto md:mx-0 leading-relaxed">
+                انضمي لعائلة لها واكتشفي مواهبك المخفية عبر دورات تدريبية واستشارات نفسية ومقالات تهمّك.
               </p>
-              <AppLink href="/join" className="btn-primary">
-                انضمّي لنا
-              </AppLink>
+              <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+                <AppLink href="/join" className="btn-primary">
+                  انضمّي لنا
+                  <ArrowLeft className="w-4 h-4" />
+                </AppLink>
+                <AppLink href="/courses" className="btn-secondary">
+                  تصفّحي الدورات
+                </AppLink>
+              </div>
             </div>
 
             {/* Illustration */}
@@ -81,19 +94,25 @@ export default async function HomePage() {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-3 gap-4 md:gap-6 mt-12 md:mt-16 max-w-3xl mx-auto">
-            {homeStats.map((stat) => (
-              <div
-                key={stat.id}
-                className="bg-white rounded-3xl p-5 md:p-6 text-center border border-brand-purple/10 shadow-sm hover:shadow-lg transition-shadow"
-              >
-                <div className="text-2xl md:text-4xl font-bold text-brand-purple mb-1">
-                  {stat.value}
+            {homeStats.map((stat, idx) => {
+              const StatIcon = statIcons[idx % statIcons.length];
+              return (
+                <div
+                  key={stat.id}
+                  className="bg-white rounded-3xl p-5 md:p-6 text-center border border-brand-purple/10 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                >
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center mx-auto mb-3">
+                    <StatIcon className="w-5 h-5 md:w-6 md:h-6 text-brand-purple" />
+                  </div>
+                  <div className="text-2xl md:text-4xl font-bold text-gradient mb-1">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs md:text-sm text-gray-600">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-xs md:text-sm text-gray-600">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -225,17 +244,7 @@ export default async function HomePage() {
                   <p className="text-sm text-gray-500 mb-3">
                     <span className="text-brand-purple font-medium">لها</span> على مواقع التواصل الاجتماعي:
                   </p>
-                  <div className="flex items-center gap-3">
-                    <SocialLink ariaLabel="Instagram" href={siteSettings.contact.social.instagram} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                      <Instagram className="w-5 h-5 text-brand-purple" />
-                    </SocialLink>
-                    <SocialLink ariaLabel="WhatsApp" href={siteSettings.contact.social.whatsapp} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                      <MessageCircle className="w-5 h-5 text-brand-purple" />
-                    </SocialLink>
-                    <SocialLink ariaLabel="Telegram" href={siteSettings.contact.social.telegram} className="w-11 h-11 rounded-full bg-brand-purple/10 flex items-center justify-center hover:bg-brand-purple/20 transition-colors">
-                      <Send className="w-5 h-5 text-brand-purple" />
-                    </SocialLink>
-                  </div>
+                  <SocialLinks social={siteSettings.contact.social} />
                 </div>
               </div>
             </div>

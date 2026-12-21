@@ -1,4 +1,4 @@
-import { Bell } from "lucide-react";
+import { Bell, Plus } from "lucide-react";
 import { AppLink } from "@/components/ui/AppLink";
 
 interface AdminTopBarProps {
@@ -20,6 +20,16 @@ export function AdminTopBar({
   addButtonLabel,
   addHref,
 }: AdminTopBarProps) {
+  const addButton = addButtonLabel && addHref && (
+    <AppLink
+      href={addHref}
+      className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-l from-brand-purple-light to-brand-purple text-white text-sm font-bold rounded-full shadow-md shadow-brand-purple/25 hover:shadow-lg hover:-translate-y-px transition-all whitespace-nowrap"
+    >
+      <Plus className="w-4 h-4" strokeWidth={2.5} />
+      {addButtonLabel}
+    </AppLink>
+  );
+
   return (
     <div className="mb-8">
       <div className="flex items-center justify-between mb-6">
@@ -61,8 +71,8 @@ export function AdminTopBar({
         </div>
       </div>
 
-      {/* Search + Add Button Row */}
-      {showSearch && (
+      {/* Search + Add Button Row — زر الإضافة يظهر دائماً عند تحديده، مع البحث أو بدونه */}
+      {showSearch ? (
         <div className="flex items-center gap-3 flex-wrap">
           <div className="relative flex-1 min-w-[200px]">
             <input
@@ -75,15 +85,10 @@ export function AdminTopBar({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          {addButtonLabel && addHref && (
-            <AppLink
-              href={addHref}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-l from-brand-purple-light to-brand-purple text-white text-sm font-medium rounded-full shadow-md hover:shadow-lg transition-all whitespace-nowrap"
-            >
-              + {addButtonLabel}
-            </AppLink>
-          )}
+          {addButton}
         </div>
+      ) : (
+        addButton && <div className="flex">{addButton}</div>
       )}
     </div>
   );

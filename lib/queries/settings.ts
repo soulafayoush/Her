@@ -15,10 +15,13 @@ function toSettings(row: SiteSettingsRow): SiteSettings {
       address: row.address,
       social: {
         facebook: row.facebook,
+        facebookGroup: row.facebookGroup,
         instagram: row.instagram,
         twitter: row.twitter,
         telegram: row.telegram,
         whatsapp: row.whatsapp,
+        linkedin: row.linkedin,
+        youtube: row.youtube,
       },
     },
   };

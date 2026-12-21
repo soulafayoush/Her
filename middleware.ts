@@ -12,8 +12,13 @@ export function middleware(req: NextRequest) {
   if (pathname === "/admin/login" || pathname === "/admin/two-factor") return NextResponse.next();
 
   if (!getSessionCookie(req)) {
-    const url = new URL("/admin/login", req.url);
-    return NextResponse.redirect(url);
+    try {
+      return NextResponse.redirect(new URL("/admin/login", req.url));
+    } catch {
+      // req.url is always valid in practice; this guard only exists so a
+      // malformed request can never crash the edge function.
+      return NextResponse.next();
+    }
   }
   const res = NextResponse.next();
   res.headers.set("Cache-Control", "no-store");

@@ -15,12 +15,12 @@ interface ArticleCardProps {
  */
 export function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <article className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-brand-purple/20 transition-all duration-300 overflow-hidden group">
       <div className="flex flex-col md:flex-row">
         {/* Image thumbnail */}
-        <div className="md:w-2/5 h-40 md:h-auto bg-gradient-to-br from-brand-purple-light/20 to-brand-cyan-light/20 flex items-center justify-center relative">
+        <div className="md:w-2/5 h-40 md:h-auto bg-gradient-to-br from-brand-purple-light/20 to-brand-cyan-light/20 flex items-center justify-center relative overflow-hidden">
           {article.image ? (
-            <Image src={article.image} alt={article.title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            <Image src={article.image} alt={article.title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
           ) : (
             <>
           {/* Decorative illustration - teapot/cup for Ramadan article */}
@@ -47,8 +47,14 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
         {/* Content */}
         <div className="md:w-3/5 p-5 md:p-6">
+          {/* Category chip */}
+          {article.category && (
+            <span className="inline-block text-[11px] font-bold text-brand-cyan bg-brand-cyan/10 rounded-full px-3 py-0.5 mb-2">
+              {article.category}
+            </span>
+          )}
           {/* Title + Author */}
-          <h3 className="text-base md:text-lg font-bold text-brand-purple mb-1.5">
+          <h3 className="text-base md:text-lg font-bold text-brand-purple group-hover:text-brand-purple-light transition-colors mb-1.5">
             {article.title}
           </h3>
           <p className="text-xs text-gray-500 mb-3">

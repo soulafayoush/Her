@@ -218,10 +218,13 @@ export const siteSettings = pgTable("site_settings", {
   email: text("email").notNull().default(""),
   address: text("address").notNull().default(""),
   facebook: text("facebook").notNull().default(""),
+  facebookGroup: text("facebook_group").notNull().default(""),
   instagram: text("instagram").notNull().default(""),
   twitter: text("twitter").notNull().default(""),
   telegram: text("telegram").notNull().default(""),
   whatsapp: text("whatsapp").notNull().default(""),
+  linkedin: text("linkedin").notNull().default(""),
+  youtube: text("youtube").notNull().default(""),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 

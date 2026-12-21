@@ -5,9 +5,26 @@ import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { parseAdminEmails, isEmailAllowed } from "@/lib/admin-email";
+import { normalizeOrigin } from "@/lib/site-url";
 
 const isProd = process.env.NODE_ENV === "production";
 const trustedIpHeader = process.env.TRUSTED_IP_HEADER;
+
+/**
+ * better-auth falls back to reading the raw BETTER_AUTH_URL env value itself
+ * when baseURL is undefined — and it throws BetterAuthError("Invalid base
+ * URL") at build time if that raw value is malformed. So we must never leave
+ * baseURL undefined while the env var is set: pass our normalized value when
+ * usable, otherwise any guaranteed-valid URL (the Vercel deployment URL,
+ * then localhost) so better-auth never has to read the raw value.
+ */
+const rawAuthUrlSet = !!(process.env.BETTER_AUTH_URL?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim());
+const vercelFallback = process.env.VERCEL_URL ? normalizeOrigin(`https://${process.env.VERCEL_URL}`) : undefined;
+const resolvedBaseURL =
+  normalizeOrigin(process.env.BETTER_AUTH_URL) ??
+  normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL) ??
+  vercelFallback ??
+  (rawAuthUrlSet ? "http://localhost:3000" : undefined);
 
 /** Comma-separated list in ADMIN_EMAILS. Only these accounts can register or enter /admin. */
 export const adminEmails = () => parseAdminEmails(process.env.ADMIN_EMAILS);
@@ -16,9 +33,14 @@ export const isAdminEmail = (email: string | null | undefined) => isEmailAllowed
 export const auth = betterAuth({
   appName: "Laha", // shown as the issuer in authenticator apps
   database: drizzleAdapter(db, { provider: "pg", schema }),
-  trustedOrigins: [process.env.BETTER_AUTH_URL, process.env.NEXT_PUBLIC_SITE_URL].filter(
-    (v): v is string => !!v
-  ),
+  // Explicit normalized baseURL wins over the raw (possibly malformed) env value —
+  // see resolvedBaseURL above for why it must never fall back to the raw env.
+  baseURL: resolvedBaseURL,
+  // Tolerates values without https:// so a malformed env var can never break auth init
+  trustedOrigins: [
+    normalizeOrigin(process.env.BETTER_AUTH_URL),
+    normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL),
+  ].filter((v): v is string => !!v),
 
   emailAndPassword: {
     enabled: true,

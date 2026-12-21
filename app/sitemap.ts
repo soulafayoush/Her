@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedArticleSlugs, getPublishedDepartments } from "@/lib/queries/catalog";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://laha-initiative.org";
+import { siteUrl } from "@/lib/site-url";
 
 /**
  * Sitemap (sitemap.xml)
@@ -19,12 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const [arts, depts] = await Promise.all([getPublishedArticleSlugs(), getPublishedDepartments()]);
     articleUrls = arts.map((a) => ({
-        url: `${SITE_URL}/articles/${a.slug}`,
+        url: `${siteUrl()}/articles/${a.slug}`,
         lastModified: a.publishedAt,
         changeFrequency: "monthly" as const,
         priority: 0.6,
       }));
-    departmentUrls = depts.map((d) => ({ url: `${SITE_URL}${d.href}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 }));
+    departmentUrls = depts.map((d) => ({ url: `${siteUrl()}${d.href}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 }));
   } catch {
     /* static routes only */
   }
@@ -87,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const staticUrls: MetadataRoute.Sitemap = publicRoutes.map((route) => ({
-    url: `${SITE_URL}${route.url}`,
+    url: `${siteUrl()}${route.url}`,
     lastModified: route.lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,

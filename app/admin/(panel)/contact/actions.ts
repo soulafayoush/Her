@@ -26,17 +26,20 @@ const schema = z.object({
   email: z.string().trim().max(254).refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "بريد غير صحيح"),
   address: z.string().trim().max(200),
   facebook: link,
+  facebookGroup: link,
   instagram: link,
   twitter: link,
   telegram: link,
   whatsapp: link,
+  linkedin: link,
+  youtube: link,
 });
 
 export async function saveSettings(_prev: SettingsState, formData: FormData): Promise<SettingsState> {
   const session = await requireAdmin();
 
   const parsed = schema.safeParse(Object.fromEntries(
-    ["phone", "email", "address", "facebook", "instagram", "twitter", "telegram", "whatsapp"].map((k) => [k, formData.get(k) ?? ""])
+    ["phone", "email", "address", "facebook", "facebookGroup", "instagram", "twitter", "telegram", "whatsapp", "linkedin", "youtube"].map((k) => [k, formData.get(k) ?? ""])
   ));
   if (!parsed.success) {
     const errors: Record<string, string> = {};

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Tajawal } from "next/font/google";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Tajawal as the primary Arabic font via next/font
@@ -12,11 +13,11 @@ const tajawal = Tajawal({
 });
 
 // ===== SEO Metadata =====
-// Update this URL when deploying to production
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://laha-initiative.org";
+// Set NEXT_PUBLIC_SITE_URL to the full production URL (must include https://)
+// siteUrl() tolerates a missing protocol so a bad value can never break the build
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "لها | مبادرة رقمية تطوعية لتمكين المرأة",
     template: "%s | لها",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ar_SY",
-    url: SITE_URL,
+    url: siteUrl(),
     siteName: "لها",
     title: "لها | مبادرة رقمية تطوعية لتمكين المرأة",
     description:

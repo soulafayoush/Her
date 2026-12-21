@@ -11,6 +11,8 @@ interface AppLinkProps {
   onClick?: () => void;
   style?: React.CSSProperties;
   dir?: "ltr" | "rtl";
+  /** WAI-ARIA current page marker for navigation links */
+  ariaCurrent?: "page" | "step" | "location" | "date" | "time" | "true" | "false";
 }
 
 /**
@@ -29,6 +31,7 @@ export function AppLink({
   onClick,
   style,
   dir,
+  ariaCurrent,
 }: AppLinkProps) {
   // External links, anchors, and special protocols use regular <a>
   const isExternal =
@@ -46,6 +49,7 @@ export function AppLink({
         target={target}
         rel={rel || (target === "_blank" ? "noopener noreferrer" : undefined)}
         aria-label={ariaLabel}
+        aria-current={ariaCurrent}
         onClick={onClick}
         style={style}
         dir={dir}
@@ -61,6 +65,7 @@ export function AppLink({
       href={href}
       className={className}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
       onClick={onClick}
       style={style}
       dir={dir}

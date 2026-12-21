@@ -56,10 +56,14 @@ export interface ContactInfo {
   address: string;
   social: {
     facebook?: string;
+    /** Facebook group (مجموعة الفيسبوك) */
+    facebookGroup?: string;
     instagram?: string;
     twitter?: string;
     telegram?: string;
     whatsapp?: string;
+    linkedin?: string;
+    youtube?: string;
   };
 }
 

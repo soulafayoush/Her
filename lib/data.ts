@@ -1,6 +1,8 @@
 import { NavItem, Service, Article, Course, Stat, ContactInfo, SiteSettings, Department, DepartmentMember } from "@/types";
 
 // ===== Site Configuration =====
+// Social links are the live official accounts (editable from the admin panel:
+// /admin/contact). They are also the fallback when the database row is missing.
 export const siteSettings: SiteSettings = {
   brandName: "لها",
   logo: "/logo.png",
@@ -10,11 +12,14 @@ export const siteSettings: SiteSettings = {
     email: "info@laha.org",
     address: "سوريا",
     social: {
-      facebook: "#",
-      instagram: "#",
-      twitter: "#",
-      telegram: "#",
-      whatsapp: "#",
+      facebook: "https://www.facebook.com/HerInitiative.Syria22",
+      facebookGroup: "https://www.facebook.com/groups/1025519821662441",
+      instagram: "https://www.instagram.com/her.initiative.official",
+      twitter: "",
+      telegram: "https://t.me/Her_initiative",
+      whatsapp: "https://whatsapp.com/channel/0029VaIUEfoBadmfdPnoJ21G",
+      linkedin: "https://www.linkedin.com/company/her-initiativesyria",
+      youtube: "https://youtube.com/@HerInitiative-xy5gf",
     },
   },
 };

@@ -23,6 +23,51 @@ const csp = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
+/**
+ * Environment doctor: prints one status line at the very start of every
+ * production build (Vercel included) so a missing or malformed variable is
+ * immediately visible in the build log. Prints statuses only — never values.
+ */
+function envDoctorLine(): string {
+  const dbRaw = (process.env.DATABASE_URL ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").trim();
+  const dbOk =
+    !!dbRaw &&
+    /^postgres(ql)?:\/\//i.test(dbRaw) &&
+    (() => {
+      try {
+        return !!new URL(dbRaw).hostname;
+      } catch {
+        return false;
+      }
+    })();
+  const originOk = (v: string | undefined) => {
+    if (!v) return true; // optional variable
+    const t = v.trim().replace(/\/+$/, "");
+    if (!t) return true;
+    const withProto = /^https?:\/\//i.test(t) ? t : `https://${t}`;
+    try {
+      const h = new URL(withProto).hostname.toLowerCase();
+      // Same rule as lib/site-url.ts: a plausible dotted host (or localhost).
+      return h === "localhost" || (h.includes(".") && !h.startsWith("."));
+    } catch {
+      return false;
+    }
+  };
+  const secretRaw = (process.env.BETTER_AUTH_SECRET ?? process.env.AUTH_SECRET ?? "").trim();
+  return [
+    `DATABASE_URL=${!dbRaw ? "missing" : dbOk ? "ok" : "INVALID"}`,
+    `SECRET=${!secretRaw ? "missing" : secretRaw.length >= 32 ? "ok" : "too-short"}`,
+    `ADMIN_EMAILS=${/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(process.env.ADMIN_EMAILS ?? "") ? "ok" : process.env.ADMIN_EMAILS ? "INVALID" : "missing"}`,
+    `REQUIRE_2FA=${process.env.REQUIRE_2FA ?? "unset"}`,
+    `NEXT_PUBLIC_SITE_URL=${process.env.NEXT_PUBLIC_SITE_URL ? (originOk(process.env.NEXT_PUBLIC_SITE_URL) ? "ok" : "INVALID") : "unset(ok)"}`,
+    `BETTER_AUTH_URL=${process.env.BETTER_AUTH_URL ? (originOk(process.env.BETTER_AUTH_URL) ? "ok" : "INVALID") : "unset(ok)"}`,
+  ].join(" ");
+}
+
+if (process.env.NODE_ENV === "production") {
+  console.log(`[env-doctor] ${envDoctorLine()}`);
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // No remotePatterns on purpose: the site only uses local images.

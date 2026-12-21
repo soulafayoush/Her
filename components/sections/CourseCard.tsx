@@ -24,12 +24,12 @@ export function CourseCard({ course }: CourseCardProps) {
   const descriptionLines = course.description.split("\n");
 
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <article className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-brand-purple/20 transition-all duration-300 overflow-hidden group">
       <div className="flex flex-col md:flex-row">
         {/* Image thumbnail (RIGHT edge in RTL) */}
-        <div className="md:w-1/3 h-56 md:h-auto bg-gradient-to-br from-brand-purple-light/20 to-brand-cyan-light/20 flex items-center justify-center relative">
+        <div className="md:w-1/3 h-56 md:h-auto bg-gradient-to-br from-brand-purple-light/20 to-brand-cyan-light/20 flex items-center justify-center relative overflow-hidden">
           {course.image ? (
-            <Image src={course.image} alt={course.title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            <Image src={course.image} alt={course.title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
           ) : (
             <>
           {/* Decorative illustration - woman teacher with glasses */}
@@ -91,7 +91,7 @@ export function CourseCard({ course }: CourseCardProps) {
           </div>
 
           {/* Title */}
-          <h3 className="text-base md:text-lg font-bold text-brand-purple mb-3 hover:text-brand-purple/80 transition-colors">
+          <h3 className="text-base md:text-lg font-bold text-brand-purple group-hover:text-brand-purple-light transition-colors mb-3">
             {course.title}
           </h3>
 
